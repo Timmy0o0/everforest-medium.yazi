@@ -13,13 +13,13 @@
 ## 🎨 Installation
 
 ```bash
-ya pkg add Timmy0o0/everforest-medium.yazi
+ya pkg add Timmy0o0/everforest-medium
 ```
 
 Or:
 
 ```bash
-ya pack -a Timmy0o0/everforest-medium.yazi
+ya pack -a Timmy0o0/everforest-medium
 ```
 
 ## ⚙️ Usage
