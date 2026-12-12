@@ -9,6 +9,9 @@ cwd = { fg = "#7fbbb3" }
 find_keyword  = { fg = "#dbbc7f", bold = true, italic = true, underline = true }
 find_position = { fg = "#d699b6", bg = "reset", bold = true, italic = true }
 
+# Symlink
+symlink_target = { italic = true }
+
 # Marker
 marker_copied   = { fg = "#a7c080", bg = "#a7c080" }
 marker_cut      = { fg = "#e67e80", bg = "#e67e80" }
@@ -24,14 +27,30 @@ count_selected = { fg = "#343f44", bg = "#dbbc7f" }
 border_symbol = "│"
 border_style  = { fg = "#4f585e" }
 
+# Highlighting
+syntect_theme = ""
+
+# : }}}
+
+
+# : Indicator {{{
+
+[indicator]
+current = { reversed = true }
+preview = { underline = true }
+
 # : }}}
 
 
 # : Tabs {{{
 
 [tabs]
-active   = { fg = "#343f44", bg = "#a7c080", bold = true }
-inactive = { fg = "#a7c080", bg = "#3d484d" }
+active   = { bg = "#7fbbb3", bold = true }
+inactive = { fg = "#7fbbb3", bg = "#4f585e" }
+
+# Separator
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
 
 # : }}}
 
@@ -57,6 +76,10 @@ unset_alt  = { fg = "#7fbbb3", bg = "#4f585e", bold = true }
 # : Status bar {{{
 
 [status]
+overall   = {}
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
 # Permissions
 perm_sep   = { fg = "#2d353b" }
 perm_type  = { fg = "#a7c080" }
@@ -93,10 +116,31 @@ selected = { reversed = true }
 # : }}}
 
 
+# : Confirmation {{{
+
+[confirm]
+border     = { fg = "#7fbbb3" }
+title      = { fg = "#7fbbb3" }
+body       = {}
+list       = {}
+btn_yes    = { reversed = true }
+btn_no     = {}
+btn_labels = [ "  [Y]es  ", "  (N)o  " ]
+
+# : }}}
+
+
 # : Completion {{{
 
 [cmp]
 border   = { fg = "#7fbbb3" }
+active   = { reversed = true }
+inactive = {}
+
+# Icons
+icon_file    = ""
+icon_folder  = ""
+icon_command = ""
 
 # : }}}
 
@@ -114,11 +158,12 @@ hovered = { fg = "#d699b6", underline = true }
 # : Which {{{
 
 [which]
+cols            = 3
 mask            = { bg = "#2d353b" }
 cand            = { fg = "#7fbbb3" }
 rest            = { fg = "#2d353b" }
 desc            = { fg = "#d699b6" }
-separator       = "  "
+separator       = "  "
 separator_style = { fg = "#2d353b" }
 
 # : }}}
@@ -129,8 +174,14 @@ separator_style = { fg = "#2d353b" }
 [help]
 on      = { fg = "#7fbbb3" }
 run     = { fg = "#d699b6" }
+desc    = {}
 hovered = { reversed = true, bold = true }
 footer  = { fg = "#2d353b", bg = "#d3c6aa" }
+
+# Icons
+icon_info  = ""
+icon_warn  = ""
+icon_error = ""
 
 # : }}}
 
@@ -161,19 +212,61 @@ title_error = { fg = "#e67e80" }
 [filetype]
 
 rules = [
-	# Images
+	# Image
 	{ mime = "image/*", fg = "#7fbbb3" },
 	# Media
 	{ mime = "{audio,video}/*", fg = "#d699b6" },
-	# Archives
-	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#e67e80" },
-	# Documents
-	{ mime = "application/{pdf,doc,rtf}", fg = "#7fbbb3" },
+	# Archive
+	{ mime = "application/*zip", fg = "#e67e80" },
+	{ mime = "application/x-{tar,bzip*,7z-compressed,xz,rar}", fg = "#e67e80" },
+	# Document
+	{ mime = "application/{pdf,doc,rtf,vnd.*}", fg = "#7fbbb3" },
 	# Virtual file system
 	{ mime = "vfs/{absent,stale}", fg = "#4f585e" },
 	# Fallback
-	{ url = "*", fg = "#83c092" },
-	{ url = "*/", fg = "#a7c080" },
+	{ url = "*",  fg = "#d3c6aa" },
+	{ url = "*/", fg = "#83c092" },
+]
+
+# : }}}
+
+
+# : Icon {{{
+
+[icon]
+
+dirs = [
+	{ name = ".config", text = "", fg = "#d699b6" },
+	{ name = ".git", text = "", fg = "#83c092" },
+	{ name = ".github", text = "", fg = "#7fbbb3" },
+	{ name = ".npm", text = "", fg = "#7fbbb3" },
+	{ name = "Desktop", text = "", fg = "#83c092" },
+	{ name = "Development", text = "", fg = "#83c092" },
+	{ name = "Documents", text = "", fg = "#83c092" },
+	{ name = "Downloads", text = "", fg = "#83c092" },
+	{ name = "Library", text = "", fg = "#83c092" },
+	{ name = "Movies", text = "", fg = "#83c092" },
+	{ name = "Music", text = "", fg = "#83c092" },
+	{ name = "Pictures", text = "", fg = "#83c092" },
+	{ name = "Public", text = "", fg = "#83c092" },
+	{ name = "Videos", text = "", fg = "#83c092" },
+]
+conds = [
+	# Special files
+	{ if = "orphan", text = "", fg = "#e67e80" },
+	{ if = "link", text = "", fg = "#859289" },
+	{ if = "block", text = "", fg = "#e69875" },
+	{ if = "char", text = "", fg = "#e69875" },
+	{ if = "fifo", text = "", fg = "#e69875" },
+	{ if = "sock", text = "", fg = "#e69875" },
+	{ if = "sticky", text = "", fg = "#e69875" },
+	{ if = "dummy", text = "", fg = "#e67e80" },
+
+	# Fallback
+	{ if = "dir & hovered", text = "", fg = "#7fbbb3" },
+	{ if = "dir", text = "", fg = "#83c092" },
+	{ if = "exec", text = "", fg = "#a7c080" },
+	{ if = "!dir", text = "", fg = "#d3c6aa" },
 ]
 
 # : }}}
